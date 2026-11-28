@@ -167,3 +167,112 @@
   border: 2px dashed #333;
   min-height: 80px;
 }
+
+/* ── accounts, search and date ranges ── */
+.status.ok { color: #1a7f37; }
+.status.error { color: #d1242f; }
+
+.rank-form .rank-meta {
+  margin: 0;
+  font-size: 14px;
+  color: #444;
+  align-self: center;
+}
+
+.rank-form button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.rank-form button.secondary {
+  background: #e5e4e7;
+  color: #222;
+}
+
+.rank-form button.secondary:hover {
+  background: #d6d4da;
+}
+
+.auth-form {
+  flex-direction: column;
+  align-items: flex-start;
+  margin-bottom: 16px;
+}
+
+.link-button {
+  padding: 0;
+  background: none;
+  border: none;
+  font: inherit;
+  color: #6b3bff;
+  cursor: pointer;
+}
+
+.hero-icon {
+  cursor: pointer;
+}
+
+.hero-icon.selected img {
+  border-color: #6b3bff;
+}
+
+.preset-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.preset {
+  padding: 6px 12px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  background: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  color: #444;
+  cursor: pointer;
+}
+
+.preset.active {
+  border-color: #6b3bff;
+  color: #6b3bff;
+}
+
+.bank-title {
+  margin: 0 0 8px;
+  font-size: 14px;
+  color: #444;
+}
+
+.back-link {
+  display: inline-block;
+  margin-bottom: 16px;
+  font-size: 14px;
+  color: #6b3bff;
+}
+
+.result-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.result-list li {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.result-name {
+  font-weight: 700;
+  color: #6b3bff;
+}
+
+.result-meta {
+  font-size: 13px;
+  color: #6b6375;
+}

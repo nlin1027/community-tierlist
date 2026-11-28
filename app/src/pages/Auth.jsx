@@ -1,0 +1,128 @@
+import { useState } from 'react';
+import { Navigate, useLocation, useNavigate } from 'react-router-dom';
+import { useAuth } from '../auth/context';
+import './Deadlock.css';
+
+const USERNAME_PATTERN = /^[a-zA-Z0-9]{3,20}$/;
+
+function Auth() {
+  const { user, login, register } = useAuth();
+  const navigate = useNavigate();
+  const location = useLocation();
+  const from = location.state?.from && location.state.from !== '/login' ? location.state.from : '/deadlock-rank';
+
+  const [mode, setMode] = useState('login');
+  const [username, setUsername] = useState('');
+  const [password, setPassword] = useState('');
+  const [confirm, setConfirm] = useState('');
+  const [error, setError] = useState(null);
+  const [busy, setBusy] = useState(false);
+
+  if (user && !busy) return <Navigate to={from} replace />;
+
+  const isRegister = mode === 'register';
+
+  const switchMode = (next) => {
+    setMode(next);
+    setError(null);
+    setConfirm('');
+  };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    setError(null);
+
+    if (!USERNAME_PATTERN.test(username)) {
+      setError('Usernames are 3-20 letters and numbers.');
+      return;
+    }
+    if (isRegister && password.length < 8) {
+      setError('Passwords need at least 8 characters.');
+      return;
+    }
+    if (isRegister && password !== confirm) {
+      setError('The passwords do not match.');
+      return;
+    }
+
+    setBusy(true);
+    const result = await (isRegister ? register : login)(username, password);
+    setBusy(false);
+    if (!result.ok) {
+      setError(result.error);
+      return;
+    }
+    navigate(from, { replace: true });
+  };
+
+  return (
+    <div className="deadlock-page">
+      <h1 className="view-title">{isRegister ? 'Create an account' : 'Sign in'}</h1>
+      <p className="view-subtitle">
+        {isRegister ? 'Already have an account? ' : 'New here? '}
+        <button type="button" className="link-button" onClick={() => switchMode(isRegister ? 'login' : 'register')}>
+          {isRegister ? 'Sign in' : 'Create an account'}
+        </button>
+      </p>
+
+      <form className="rank-form auth-form" onSubmit={handleSubmit}>
+        <div className="field">
+          <label htmlFor="auth-username">Username</label>
+          <input
+            id="auth-username"
+            type="text"
+            autoComplete="username"
+            value={username}
+            onChange={(e) => setUsername(e.target.value)}
+            minLength={3}
+            maxLength={20}
+            pattern="[a-zA-Z0-9]+"
+            title="3-20 characters: letters and numbers only"
+            required
+          />
+        </div>
+        <div className="field">
+          <label htmlFor="auth-password">Password</label>
+          <input
+            id="auth-password"
+            type="password"
+            autoComplete={isRegister ? 'new-password' : 'current-password'}
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            minLength={isRegister ? 8 : 1}
+            maxLength={128}
+            required
+          />
+        </div>
+        {isRegister && (
+          <div className="field">
+            <label htmlFor="auth-confirm">Confirm password</label>
+            <input
+              id="auth-confirm"
+              type="password"
+              autoComplete="new-password"
+              value={confirm}
+              onChange={(e) => setConfirm(e.target.value)}
+              maxLength={128}
+              required
+            />
+          </div>
+        )}
+
+        <button type="submit" disabled={busy}>
+          {busy ? 'One moment…' : isRegister ? 'Create account' : 'Sign in'}
+        </button>
+
+        {error && <p className="status error" role="alert">{error}</p>}
+      </form>
+
+      <p className="view-subtitle">
+        {isRegister
+          ? 'Your username is public: other players can search for it and see your rankings.'
+          : 'Sessions last one week on this device.'}
+      </p>
+    </div>
+  );
+}
+
+export default Auth;
